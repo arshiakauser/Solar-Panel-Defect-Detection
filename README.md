@@ -236,6 +236,10 @@ streamlit run app.py
 
 *Streamlit app run on a test-split image, showing segmented defects and class-wise counts.*
 
+Detected Classes Example:
+- Bird Drop: 21
+- Defective: 6
+- Dusty: 1
 ---
 
 ## 🏁 Results
