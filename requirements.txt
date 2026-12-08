@@ -1,10 +1,8 @@
-ultralytics==8.2.77
+ultralytics>=8.3.220
 streamlit
 opencv-python
 pillow
 numpy
+pandas
 matplotlib
-torch
-torchvision
-torchaudio
-jupyter
+roboflow
