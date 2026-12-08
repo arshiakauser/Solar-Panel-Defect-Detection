@@ -1,26 +1,33 @@
 # Solar-Panel-Defect-Detection
-🔹 **Solar Panel Defect Detection using YOLOv9c-seg**
+
+🔹 **Detecting and segmenting solar panel defects with YOLOv9c-seg, compared against YOLOv8l-seg, with a Streamlit inspection app**
+
+**Highlights**
+- 6 defect classes on a custom Roboflow-annotated dataset of 721 images (501 train / 146 validation / 74 test)
+- YOLOv9c-seg: **0.780 box / 0.749 mask mAP@50** on the held-out test split (74 images)
+- Compared with YOLOv8l-seg under identical training settings: comparable accuracy, with about 40% fewer parameters for YOLOv9c-seg (27.6M vs 45.9M)
+- Streamlit app for image upload, annotated detections and class-wise defect counts
 
 ---
 
 ## 📘 Overview
-This project focuses on detecting and segmenting surface defects in solar panels using the **YOLOv9c-seg** model.  
-The primary objective is to automate the inspection process and improve the efficiency and accuracy of identifying defective panels, reducing manual labor and maintenance downtime.
+This project detects and segments surface defects in solar panels using the **YOLOv9c-seg** model.
+The goal is to support the inspection process by identifying defective panels automatically, reducing manual effort and maintenance downtime.
 
 ---
 
 ## 🧠 Objectives
-- Develop a robust defect detection model for solar panels using YOLOv9c-seg.
-- Segment defective regions with high accuracy to support maintenance planning.
-- Evaluate model performance across multiple defect classes.
-- Deploy an interactive application for visualizing defect detection results.
+- Train a defect detection and segmentation model for solar panels using YOLOv9c-seg.
+- Segment defective regions to support maintenance planning.
+- Evaluate performance across multiple defect classes and compare against YOLOv8l-seg.
+- Provide an interactive application for visualizing detection results.
 
 ---
 
 ## 🗂️ Dataset
-- **Source:** Custom dataset prepared using [Roboflow](https://roboflow.com/). 
-- **Total Images:** 1,500+ labeled images.  
-- **Classes:** 6 defect categories — *Bird-drop, Defective, Dusty, Electrical-Damage, Non-Defective, Physical-Damage*.  
+- **Source:** Custom dataset prepared using [Roboflow](https://roboflow.com/) (dataset page licensed CC BY 4.0).
+- **Total images:** 721 labeled images: 501 train, 146 validation, 74 test (817 instances in the test split).
+- **Classes:** 6 defect categories: *Bird-drop, Defective, Dusty, Electrical-Damage, Non-Defective, Physical-Damage*.
 - **Structure:**
 ```text
 train/
@@ -33,112 +40,119 @@ test/
   images/
   labels/
 ```
+
 ---
 
 ## ⚙️ Tools & Technologies
 | Category | Tools / Libraries |
 |-----------|-------------------|
 | Programming | Python |
-| ML Framework | YOLOv9c-seg, PyTorch |
-| Data Handling | Pandas, NumPy |
+| ML framework | Ultralytics YOLO (YOLOv9c-seg, YOLOv8l-seg), PyTorch |
+| Data handling | Pandas, NumPy |
 | Visualization | OpenCV, Matplotlib |
 | Deployment | Streamlit |
-| Version Control | Git, GitHub |
+| Version control | Git, GitHub |
 
 ---
 
 ## 🚀 Implementation Steps
-1. **Data Preprocessing:** Data cleaning, augmentation, and annotation via Roboflow.  
-2. **Model Training:** Used YOLOv9c-seg for image segmentation and trained with early stopping.  
-3. **Evaluation:** Measured performance using mAP@50, Precision, and Recall metrics.  
-4. **Deployment:** Built a Streamlit web app to visualize real-time defect detection and segmentation results.
+1. **Data preparation:** dataset annotated and exported from Roboflow (auto-orient, resize to 640×640). Augmentation was applied during training by Ultralytics' built-in pipeline (mosaic, flips, HSV, scale/translate).
+2. **Model training:** trained YOLOv9c-seg and YOLOv8l-seg for segmentation in Google Colab, with early stopping.
+3. **Evaluation:** measured precision, recall, mAP@50 and mAP@50-95 (box and mask) on the test split, overall and per class.
+4. **Deployment:** built a Streamlit web app that runs the trained model on uploaded images and shows the detected and segmented defects.
 
 ---
 
 ## 📂 Project Structure
 ```text
-solar-panel-defect-detection/
+Solar-Panel-Defect-Detection/
 │
 ├── app/
-│   ├── app.py                  # Streamlit web application
-│   ├── requirements_app.txt    # (Optional) app-specific dependencies
+│   ├── app.py                       # Streamlit web application
 │
 ├── train/
-│   ├── Train_Solaryolov9.ipynb      # Model training notebook (Google Colab)
-│   ├── requirements_train.txt  # (Optional) training dependencies
+│   ├── Train_Solaryolov9.ipynb      # YOLOv9c-seg training notebook (Google Colab)
+│   ├── Train_Solar_YOLOv8l.ipynb    # YOLOv8l-seg training notebook (Google Colab)
 │
-├── yolov9_best.pt              # Trained YOLOv9 model weights
-├── requirements.txt            # Combined environment dependencies
-├── README.md                   # Project documentation (this file)
-└── data.yaml                   # Data yaml file
+├── assets/
+│   ├── app_screenshot.png           # App screenshot used in this README
+│
+├── yolov9_best.pt                   # Trained YOLOv9c-seg model weights
+├── requirements.txt                 # Dependencies for the app and notebooks
+└── README.md                        # Project documentation (this file)
 ```
+
 ---
 
 ## 💾 Clone the Repository
-**Clone the repo**
 ```bash
-git clone https://github.com/arshiakauser/Solar-Panel-Defect-Detection.git  
+git clone https://github.com/arshiakauser/Solar-Panel-Defect-Detection.git
+cd Solar-Panel-Defect-Detection
 ```
-**Navigate into the project folder**
-```bash
-cd solar-panel-defect-detection
-```
+
 ---
 
-## ⚙️ Environment Setup (Combined)
+## ⚙️ Environment Setup (Streamlit app)
 
-You can set up one environment for both training and running the app.
+The training notebooks run in Google Colab (see below). To run the app on your own computer:
 
-🧩 1. Create and Activate Environment
+**1. Create and activate an environment**
 ```bash
-#Create a virtual environment
+# Create a virtual environment
 python -m venv solar_env
 
-#Activate environment
+# Activate it
 # Windows:
 solar_env\Scripts\activate
 # macOS/Linux:
 source solar_env/bin/activate
 ```
-📦 2. Install Dependencies
 
-Install all dependencies from the combined file:
+**2. Install dependencies**
 ```bash
 pip install -r requirements.txt
 ```
-Example requirements.txt:
+`requirements.txt`:
 ```
-ultralytics==8.2.77
+ultralytics>=8.3.220
 streamlit
 opencv-python
 pillow
 numpy
-matplotlib
-torch
-torchvision
-torchaudio
-jupyter
 pandas
+matplotlib
+roboflow
 ```
+`roboflow` and `matplotlib` are used by the training notebooks; the app uses the rest.
+
 ---
 
-## 🚀 Model Training (YOLOv9)
+## 🚀 Model Training
 
-- The model was trained in Google Colab using YOLOv9.
-- If you wish to retrain:
-  [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arshiakauser/solar-panel-defect-detection/blob/main/train/train_yolov9.ipynb)
+Both models were trained in Google Colab (Tesla T4 GPU).
 
-**To Run Locally:**
-```bash
-cd train
-jupyter notebook Train_Solaryolov9.ipynb
-```
-- Update dataset paths and parameters as needed.
-- Train the model.
-- Export the best model as yolov9_best.pt and move it to the project root.
+[![Open YOLOv9c in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arshiakauser/Solar-Panel-Defect-Detection/blob/main/train/Train_Solaryolov9.ipynb) YOLOv9c-seg notebook
 
-**Dataset Structure:**
-- Ensure your dataset is structured as:
+[![Open YOLOv8l in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arshiakauser/Solar-Panel-Defect-Detection/blob/main/train/Train_Solar_YOLOv8l.ipynb) YOLOv8l-seg notebook
+
+| Setting | YOLOv9c-seg | YOLOv8l-seg |
+|---|---|---|
+| Epochs (maximum) | 50 | 50 |
+| Early stopping patience | 10 | 10 |
+| Image size | 640 | 640 |
+| Batch size | 16 (default) | 16 |
+
+Evaluation outputs were produced with Ultralytics 8.3.220 (YOLOv9c-seg) and 8.4.230 (YOLOv8l-seg).
+
+**To run the notebooks (Google Colab):**
+1. Click one of the "Open in Colab" badges above (or upload the notebook from the `train/` folder to Colab) and select a GPU runtime (T4).
+2. Add your Roboflow API key in Colab: key icon in the left sidebar, then **Add new secret**, name `ROBOFLOW_API_KEY`, and turn on notebook access. The key is never stored in the notebook.
+3. Run the cells in order. The notebooks download the dataset from Roboflow, train, and evaluate on the test split.
+4. Download the best weights (`runs/segment/.../weights/best.pt`) and save them as `yolov9_best.pt` in the project root.
+
+The notebooks read the API key with `google.colab.userdata`, so they are written for Colab. Running them on a local machine needs that line changed to read the key from an environment variable.
+
+**Dataset structure** (as exported by Roboflow, used by the notebooks):
 ```text
 dataset/
 ├── train/
@@ -152,87 +166,106 @@ dataset/
 │   └── labels/
 └── data.yaml
 ```
+
 ---
 
 ## 📊 Model Performance
-| Metric    | Bounding Box(B) | Segmentation Mask (M) |
-|---------- |-----------------|-----------------------|
-| Precision | 0.786 | 0.779 |
-| Recall | 0.715 | 0.689 |
-| mAP@50 | 0.776 | 0.736 |
-| mAP@50-95 | 0.583 | 0.501 |
+
+Evaluated on the held-out **test split** (74 images, 817 instances). B = bounding box, M = segmentation mask.
+
+| Metric | YOLOv9c-seg (B) | YOLOv9c-seg (M) | YOLOv8l-seg (B) | YOLOv8l-seg (M) |
+|---|---|---|---|---|
+| Precision | 0.773 | 0.759 | 0.801 | 0.806 |
+| Recall | 0.747 | 0.735 | 0.706 | 0.679 |
+| mAP@50 | 0.780 | 0.749 | 0.770 | 0.740 |
+| mAP@50-95 | 0.587 | 0.509 | 0.585 | 0.512 |
+
+| Model | Parameters |
+|---|---|
+| YOLOv9c-seg | 27.6M |
+| YOLOv8l-seg | 45.9M |
+
+The two models performed comparably (differences are about 1–2 points mAP@50, from single training runs on a small test set; repeated YOLOv9c-seg runs varied between 0.74 and 0.78 box mAP@50). **YOLOv9c-seg is used in the app** because it needs about 40% fewer parameters.
+
+### Per-class results (YOLOv9c-seg, test split)
+
+| Class | Test images | Instances | Mask recall | Mask mAP@50 | Mask mAP@50-95 |
+|---|---|---|---|---|---|
+| Defective | 37 | 61 | 0.787 | 0.812 | 0.633 |
+| Dusty | 12 | 111 | 0.832 | 0.829 | 0.666 |
+| Non-Defective | 33 | 385 | 0.784 | 0.790 | 0.641 |
+| Physical-Damage | 29 | 86 | 0.814 | 0.811 | 0.395 |
+| Electrical-Damage | 10 | 29 | 0.790 | 0.822 | 0.513 |
+| Bird-drop | 6 | 145 | 0.405 | 0.431 | 0.205 |
+
+Bird-drop is the weakest class for both models (mask recall about 0.4). Physical-Damage is detected reasonably at the standard IoU threshold, but its masks are less precise at stricter thresholds (mask mAP@50-95 about 0.40). Only 6 test images contain Bird-drop, so per-class figures are noisy.
 
 ---
 
 ## 💡 Insights & Learnings
-- Data augmentation improved model generalization on unseen solar panel samples.  
-- Learned optimization of YOLOv9c parameters for better segmentation accuracy.  
-- Integrated computer vision models with a user-friendly dashboard using Streamlit.
+- Comparing models under identical training settings matters: an earlier comparison with unequal epochs exaggerated the gap between the models.
+- Per-class evaluation showed where the model is weak (Bird-drop) in a way the overall mAP does not.
+- Connected a computer vision model to a Streamlit application for image-based inspection.
 
 ---
 
 ## 🧩 Challenges Faced
-- Managing annotation quality for small defect regions.  
-- Balancing dataset across multiple defect classes.  
-- Ensuring smooth inference during real-time deployment.
+- Annotating small defect regions consistently.
+- Class imbalance across images: only 6 of the 74 test images contain Bird-drop, and it has the lowest recall.
+- Segmentation quality at strict IoU thresholds (mask mAP@50-95 is about 0.51 overall).
 
 ---
 
 ## 🖥️ Deployment
 
-**Run Streamlit App Locally:**
+**Run the Streamlit app locally:**
 ```bash
 cd app
 streamlit run app.py
 ```
-**App Features:**
 
+**App features:**
 - Upload and preview solar panel images
-- Real-time defect detection using trained YOLOv9 model
+- Defect detection and segmentation with the trained YOLOv9c-seg model
 - Class-wise count of detected defects
-- Download annotated output (optional)
-- User-friendly and responsive Streamlit UI
+- Download of the annotated output
 
 ## 🧮 Example Output
-| Original Image                    | Detected Output                     |
-| --------------------------------- | ----------------------------------- |
-| ![Bird_drop_1_jpg rf 33bf4c6e20f2fad07abfd430abf1a564](https://github.com/user-attachments/assets/440e6d5c-5827-4916-8c1a-96528f5f76f2) | <img width="640" height="640" alt="image" src="https://github.com/user-attachments/assets/85b72993-223d-4c34-bc68-c9cb9f280b6d" /> |
 
-Detected Classes Example:
-- Bird Drop: 17
-- Defective: 6
+![Streamlit app showing detected solar panel defects](assets/app_screenshot.png)
 
-**App Link:** 🔸 http://localhost:8501/
-
-**Demo Video:** 🔸 
+*Streamlit app run on a test-split image, showing segmented defects and class-wise counts.*
 
 ---
 
 ## 🏁 Results
 
-The YOLOv9c-seg model achieved 77% mAP@50, efficiently detecting multiple types of defects in solar panels with accurate segmentation.
-The Streamlit dashboard enables easy visualization and inspection support for maintenance engineers.
+YOLOv9c-seg reached **0.780 box mAP@50 and 0.749 mask mAP@50** on the test split, detecting and segmenting 6 solar panel defect classes. The Streamlit app provides image-based inspection support.
+
+## ⚠️ Limitations
+- The test split is small (74 images) and results vary between training runs (YOLOv9c-seg box mAP@50 ranged from 0.74 to 0.78 across runs), so small differences between models are not conclusive.
+- Bird-drop recall is low (about 0.4) for both models.
+- The app processes uploaded images; it has not been tested on live video.
 
 ---
-
 
 ## 🧑‍💻 Author
 
-- Name: Arshia Kauser Shahzaan
-- LinkedIn: linkedin.com/in/arshiakauser
-- GitHub: github.com/arshiakauser
-- Email: 🔸(Optional — add your professional email)
+- **Name:** Arshia Kauser Shahzaan
+- **LinkedIn:** [linkedin.com/in/arshiakauser](https://www.linkedin.com/in/arshiakauser)
+- **GitHub:** [github.com/arshiakauser](https://github.com/arshiakauser)
+- **Email:** your.email@example.com
 
 ---
 
-🪪 License
+## 🪪 License
 
-This project is open-source and available under the MIT License.
+This project is available under the MIT License (see the `LICENSE` file).
 
 ---
 
 ## 🌟 Acknowledgements
 
-- Dataset preparation support via Roboflow
-- YOLOv9c-seg implementation by Ultralytics community
-- Streamlit for enabling interactive AI app deployment
+- Dataset preparation via Roboflow
+- YOLOv8 and YOLOv9 implementations by Ultralytics
+- Streamlit for interactive app deployment
