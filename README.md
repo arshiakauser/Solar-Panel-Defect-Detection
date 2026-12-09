@@ -262,12 +262,6 @@ YOLOv9c-seg reached **0.780 box mAP@50 and 0.749 mask mAP@50** on the test split
 
 ---
 
-## 🪪 License
-
-This project is available under the MIT License (see the `LICENSE` file).
-
----
-
 ## 🌟 Acknowledgements
 
 - Dataset preparation via Roboflow
