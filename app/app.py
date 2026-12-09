@@ -59,7 +59,7 @@ def process_image(image, model, conf_threshold=0.5):
 # Load Model
 # --------------------------
 # Use relative path (place the model in the same folder or adjust as needed)
-model_path = os.path.join(r"D:\Download_Data\360digitmg_Project1\Project_212_New_Arshia\SolarPanelDefect_Github\yolov9c-seg\yolov9c-seg\segment\train\weights", "best.pt")
+model_path = os.path.join(r"yolov9_best.pt")
 if not os.path.exists(model_path):
     st.error(f"Model not found at {model_path}")
     st.stop()
