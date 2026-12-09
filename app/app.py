@@ -83,9 +83,9 @@ if uploaded_file is not None:
         # Display side by side
         col1, col2 = st.columns(2)
         with col1:
-            st.image(image, caption='📸 Uploaded Image', use_column_width=True)
+            st.image(image, caption='📸 Uploaded Image', width="stretch")
         with col2:
-            st.image(results_img, caption='🎯 Detected Objects', use_column_width=True)
+            st.image(results_img, caption='🎯 Detected Objects', width="stretch")
         
         # --------------------------
         # Display Class Count Summary
